@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233855-49F3-BottomHeavinessOfFourQStirlingFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Sagan and Swanson’s Conjecture 7.6. For every $n\\in\\mathbb N$ and $k\\in\\mathbb Z$, each of the four polynomials $S[n,k]$, $c[n,k]$, $S_B[n,k]$, and $c_B[n,k]$ has bottom-heavy coefficients.\n\nFor any of these polynomials $P$, let $d=\\deg P$ when $P\\ne0$ and set $d=0$ when $P=0$. With $a_j=[q^j]P$, prove that\n$$\na_r\\ge a_{d-r}\\qquad\\text{for every }r\\in\\mathbb N\\text{ with }2r<d.\n$$",
+          "title": "Bottom heaviness of the four q-Stirling families",
+          "value": "A single coefficient inequality applies to both kinds of Stirling polynomials in types A and B. In particular, the same comparison holds for type B examples whose coefficients are nonunimodal."
+        },
+        "zh": {
+          "statement": "证明 Sagan 与 Swanson 的猜想 7.6。对任意 $n\\in\\mathbb N$ 和 $k\\in\\mathbb Z$，四个多项式 $S[n,k]$、$c[n,k]$、$S_B[n,k]$、$c_B[n,k]$ 的系数列均为底重。\n\n任取其中一个多项式 $P$。当 $P\\ne0$ 时令 $d=\\deg P$，当 $P=0$ 时约定 $d=0$。记 $a_j=[q^j]P$，证明对每个满足 $2r<d$ 的 $r\\in\\mathbb N$，都有\n$$\na_r\\ge a_{d-r}.\n$$",
+          "title": "四族 q-斯特林多项式的系数底重性",
+          "value": "同一个反射系数不等式适用于 A 型和 B 型的第一类、第二类斯特林多项式。系数列非单峰的 B 型实例也满足该不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bruce E. Sagan",
+          "Joshua P. Swanson"
+        ],
+        "locator": "arXiv:2205.14078v1, Section 7.5, Conjecture 7.6, p. 40. The definition is on p. 39 and the recurrences are equations (2), (5), (8), and (9), pp. 3–6.",
+        "path": "README.md",
+        "prior_credit": "Bruce E. Sagan and Joshua P. Swanson posed the conjecture in 2022. Trureturing supplies the Lean proof used here. Its dossier also credits an independent written solution in the PrincipiaMathOrg archive, mathdb-354788.",
+        "revision": "f45da452d6adf949478039168d13285b3472cb31",
+        "sha256": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e"
+      },
+      "state": "preparing",
+      "target_digest": "3a0bf384956f9cf2231acb132cdea174a1b0e17e2a67918b83cd4dc1e95d8963"
+    }
+  }
 }
