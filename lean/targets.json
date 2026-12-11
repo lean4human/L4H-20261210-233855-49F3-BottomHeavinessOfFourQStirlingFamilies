@@ -24,6 +24,30 @@
           "value": "同一个反射系数不等式适用于 A 型和 B 型的第一类、第二类斯特林多项式。系数列非单峰的 B 型实例也满足该不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The delta row fixes the origin. For negative columns both the preceding and current column are negative, so zero propagates to all later rows. Columns above the row vanish by the same support induction. Degree zero leaves the strict guard unsatisfied.",
+        "correspondence": {
+          "conclusion": "The coefficient at the lower exponent is at least as large as the coefficient at the exponent obtained by subtracting it from the actual degree.",
+          "correspondence": "The Lean definitions use successor rows, the same four bracket lengths, explicit second-kind zero branches at negative columns and natural degree for the reflected exponent.",
+          "definitions": "The source defines the bracket on pages 2 and 3, the common delta row on page 3, and the four recurrences in equations (2), (5), (8) and (9). The definition of bottom heaviness is on page 39.",
+          "hypotheses": "The polynomial must be one of the four entries at the selected natural row and integer column. Each coefficient index is a natural number strictly below half the actual degree.",
+          "reviewer": "site-review-4_UoH11VSpL0wWAmvA245itOcWL4kTV8kJHi5KGAPeA",
+          "scope": "The target covers Conjecture 7.6 in full. The cited Trureturing theorem proves the positive direction for the same four unshifted families, row and column domains, and degree guard.",
+          "source_statement": "Conjecture 7.6 in the first arXiv version, Section 7.5, printed page 40, compares the coefficient sequences of all four unshifted Stirling polynomial families at each natural row and integer column."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, natural-coefficient polynomials, degree and coefficients. The fixed Trureturing declaration supplies the later proof.",
+        "domains": "The row and exponent are natural, the column is integral and the polynomial has natural coefficients.",
+        "evidence": {
+          "audit_sha256": "01fb84aefb4faeab63f343a931c3e669fe2372a11ca9cf5b0dbbeee76fa190bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f14955e51f335bcf7da0deb806847063a01389bdb6c5d2efb56906fd7cff87d3"
+        },
+        "nonvacuity": "The preprint gives the type A second-kind entry in row four and column three as three plus twice the formal variable plus its square. The constant and quadratic coefficients are compared, with the middle exponent omitted by the strict guard.",
+        "preparer": "site-publication-f45da452d6adf949478039168d13285b3472cb31",
+        "reviewer": "site-review-4_UoH11VSpL0wWAmvA245itOcWL4kTV8kJHi5KGAPeA",
+        "source_sha256": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e",
+        "target_digest": "3a0bf384956f9cf2231acb132cdea174a1b0e17e2a67918b83cd4dc1e95d8963"
+      },
       "source": {
         "authors": [
           "Bruce E. Sagan",
@@ -35,7 +59,7 @@
         "revision": "f45da452d6adf949478039168d13285b3472cb31",
         "sha256": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a0bf384956f9cf2231acb132cdea174a1b0e17e2a67918b83cd4dc1e95d8963"
     }
   }
