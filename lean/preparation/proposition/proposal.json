@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove Sagan and Swanson’s Conjecture 7.6. For every $n\\in\\mathbb N$ and $k\\in\\mathbb Z$, each of the four polynomials $S[n,k]$, $c[n,k]$, $S_B[n,k]$, and $c_B[n,k]$ has bottom-heavy coefficients.",
+      "id": "four-family-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℤ) (p : ℕ[X]),\n    (p = SaganSwansonBottomHeavy.S n k ∨ p = SaganSwansonBottomHeavy.c n k ∨\n      p = SaganSwansonBottomHeavy.SB n k ∨ p = SaganSwansonBottomHeavy.cB n k) →\n      ∀ (r : ℕ), 2 * r < p.natDegree → p.coeff (p.natDegree - r) ≤ p.coeff r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\in\\mathbb N$, write $[a]_q=\\sum_{0\\le j<a}q^j$, so $[0]_q=0$.",
+      "id": "q-integer",
+      "lean_fragment": "noncomputable def SaganSwansonBottomHeavy.qInteger (a : ℕ) : ℕ[X] :=\n  ∑ j ∈ Finset.range a, X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All four families start with the same row $P[0,k]=\\delta_{0,k}$, which is one at $k=0$ and zero otherwise. For $k<0$ all entries are zero.",
+      "id": "initial-row-and-column-domain",
+      "lean_fragment": "/-- S[0,k] = delta_{0,k}; S[n+1,k] = S[n,k-1] + [k] S[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.S : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      if k < 0 then 0 else\n        SaganSwansonBottomHeavy.S n (k - 1) +\n          SaganSwansonBottomHeavy.qInteger k.toNat * SaganSwansonBottomHeavy.S n k\n\n/-- c[0,k] = delta_{0,k}; c[n+1,k] = c[n,k-1] + [n] c[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.c : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      SaganSwansonBottomHeavy.c n (k - 1) +\n        SaganSwansonBottomHeavy.qInteger n * SaganSwansonBottomHeavy.c n k\n\n/-- SB[0,k] = delta_{0,k}; SB[n+1,k] = SB[n,k-1] + [2k+1] SB[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.SB : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      if k < 0 then 0 else\n        SaganSwansonBottomHeavy.SB n (k - 1) +\n          SaganSwansonBottomHeavy.qInteger (2 * k + 1).toNat * SaganSwansonBottomHeavy.SB n k\n\n/-- cB[0,k] = delta_{0,k}; cB[n+1,k] = cB[n,k-1] + [2n+1] cB[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.cB : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      SaganSwansonBottomHeavy.cB n (k - 1) +\n        SaganSwansonBottomHeavy.qInteger (2 * n + 1) * SaganSwansonBottomHeavy.cB n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S[n+1,k] &= S[n,k-1]+[k]_q S[n,k],\\\\",
+      "id": "type-a-second-kind",
+      "lean_fragment": "noncomputable def SaganSwansonBottomHeavy.S : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      if k < 0 then 0 else\n        SaganSwansonBottomHeavy.S n (k - 1) +\n          SaganSwansonBottomHeavy.qInteger k.toNat * SaganSwansonBottomHeavy.S n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c[n+1,k] &= c[n,k-1]+[n]_q c[n,k],\\\\",
+      "id": "type-a-first-kind",
+      "lean_fragment": "noncomputable def SaganSwansonBottomHeavy.c : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      SaganSwansonBottomHeavy.c n (k - 1) +\n        SaganSwansonBottomHeavy.qInteger n * SaganSwansonBottomHeavy.c n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_B[n+1,k] &= S_B[n,k-1]+[2k+1]_q S_B[n,k],\\\\",
+      "id": "type-b-second-kind",
+      "lean_fragment": "noncomputable def SaganSwansonBottomHeavy.SB : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      if k < 0 then 0 else\n        SaganSwansonBottomHeavy.SB n (k - 1) +\n          SaganSwansonBottomHeavy.qInteger (2 * k + 1).toNat * SaganSwansonBottomHeavy.SB n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_B[n+1,k] &= c_B[n,k-1]+[2n+1]_q c_B[n,k].",
+      "id": "type-b-first-kind",
+      "lean_fragment": "noncomputable def SaganSwansonBottomHeavy.cB : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      SaganSwansonBottomHeavy.cB n (k - 1) +\n        SaganSwansonBottomHeavy.qInteger (2 * n + 1) * SaganSwansonBottomHeavy.cB n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any of these polynomials $P$, let $d=\\deg P$ when $P\\ne0$ and set $d=0$ when $P=0$. With $a_j=[q^j]P$, prove that\n$$\na_r\\ge a_{d-r}\\qquad\\text{for every }r\\in\\mathbb N\\text{ with }2r<d.\n$$",
+      "id": "degree-and-reflection",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℤ) (p : ℕ[X]),\n    (p = SaganSwansonBottomHeavy.S n k ∨ p = SaganSwansonBottomHeavy.c n k ∨\n      p = SaganSwansonBottomHeavy.SB n k ∨ p = SaganSwansonBottomHeavy.cB n k) →\n      ∀ (r : ℕ), 2 * r < p.natDegree → p.coeff (p.natDegree - r) ≤ p.coeff r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient list starts at exponent zero. The strict inequality $2r<d$ makes the condition vacuous for zero and constant polynomials.",
+      "id": "zero-and-constant-boundary",
+      "lean_fragment": "For the zero polynomial natDegree is 0 and the strict comparison is vacuous. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℤ) (p : ℕ[X]),\n    (p = SaganSwansonBottomHeavy.S n k ∨ p = SaganSwansonBottomHeavy.c n k ∨\n      p = SaganSwansonBottomHeavy.SB n k ∨ p = SaganSwansonBottomHeavy.cB n k) →\n      ∀ (r : ℕ), 2 * r < p.natDegree → p.coeff (p.natDegree - r) ≤ p.coeff r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f45da452d6adf949478039168d13285b3472cb31",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the coefficient comparison for the four unshifted families. It uses the actual degree of each polynomial and includes the common initial row, all integer columns and the degree-zero convention.",
+      "credit": "Bruce E. Sagan and Joshua P. Swanson posed Conjecture 7.6 in the first version of their 2022 preprint q-Stirling numbers in type B. The fixed Trureturing theorem gives a Lean proof of the complete conjecture.",
+      "motivation": "Sagan and Swanson ask whether the lower-degree coefficient in each reflected pair is at least as large as the higher-degree coefficient for both kinds of Stirling polynomials in types A and B. Their type B examples show why this question remains meaningful for coefficient lists that fail to be unimodal.",
+      "statement": "Prove Sagan and Swanson’s Conjecture 7.6. For every $n\\in\\mathbb N$ and $k\\in\\mathbb Z$, each of the four polynomials $S[n,k]$, $c[n,k]$, $S_B[n,k]$, and $c_B[n,k]$ has bottom-heavy coefficients.\n\nFor any of these polynomials $P$, let $d=\\deg P$ when $P\\ne0$ and set $d=0$ when $P=0$. With $a_j=[q^j]P$, prove that\n$$\na_r\\ge a_{d-r}\\qquad\\text{for every }r\\in\\mathbb N\\text{ with }2r<d.\n$$",
+      "title": "Bottom heaviness of the four q-Stirling families"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标陈述四族未移位多项式的系数比较，以每个多项式的实际次数为准，并保留共同的初始行、所有整数列指标和零次数约定。",
+      "credit": "Bruce E. Sagan 与 Joshua P. Swanson 在二〇二二年的《B 型 q-斯特林数》首版预印本中提出猜想 7.6。所引固定版本的 Trureturing 定理在 Lean 中证明了完整猜想。",
+      "motivation": "萨根与斯旺森询问，对 A 型和 B 型的两类斯特林多项式，关于次数中点成对比较时，低次项系数是否至少等于对应的高次项系数。论文给出的 B 型实例说明，这一比较也适用于系数列没有单峰性的情形。",
+      "statement": "证明 Sagan 与 Swanson 的猜想 7.6。对任意 $n\\in\\mathbb N$ 和 $k\\in\\mathbb Z$，四个多项式 $S[n,k]$、$c[n,k]$、$S_B[n,k]$、$c_B[n,k]$ 的系数列均为底重。\n\n任取其中一个多项式 $P$。当 $P\\ne0$ 时令 $d=\\deg P$，当 $P=0$ 时约定 $d=0$。记 $a_j=[q^j]P$，证明对每个满足 $2r<d$ 的 $r\\in\\mathbb N$，都有\n$$\na_r\\ge a_{d-r}.\n$$",
+      "title": "四族 q-斯特林多项式的系数底重性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233855-49F3-BottomHeavinessOfFourQStirlingFamilies",
+  "review_scope": {
+    "boundary_cases": "The delta row fixes the origin. For negative columns both the preceding and current column are negative, so zero propagates to all later rows. Columns above the row vanish by the same support induction. Degree zero leaves the strict guard unsatisfied.",
+    "correspondence": {
+      "conclusion": "The coefficient at the lower exponent is at least as large as the coefficient at the exponent obtained by subtracting it from the actual degree.",
+      "correspondence": "The Lean definitions use successor rows, the same four bracket lengths, explicit second-kind zero branches at negative columns and natural degree for the reflected exponent.",
+      "definitions": "The source defines the bracket on pages 2 and 3, the common delta row on page 3, and the four recurrences in equations (2), (5), (8) and (9). The definition of bottom heaviness is on page 39.",
+      "hypotheses": "The polynomial must be one of the four entries at the selected natural row and integer column. Each coefficient index is a natural number strictly below half the actual degree.",
+      "reviewer": "site-review-4_UoH11VSpL0wWAmvA245itOcWL4kTV8kJHi5KGAPeA",
+      "scope": "The target covers Conjecture 7.6 in full. The cited Trureturing theorem proves the positive direction for the same four unshifted families, row and column domains, and degree guard.",
+      "source_statement": "Conjecture 7.6 in the first arXiv version, Section 7.5, printed page 40, compares the coefficient sequences of all four unshifted Stirling polynomial families at each natural row and integer column."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, natural-coefficient polynomials, degree and coefficients. The fixed Trureturing declaration supplies the later proof.",
+    "domains": "The row and exponent are natural, the column is integral and the polynomial has natural coefficients.",
+    "nonvacuity": "The preprint gives the type A second-kind entry in row four and column three as three plus twice the formal variable plus its square. The constant and quadratic coefficients are compared, with the middle exponent omitted by the strict guard.",
+    "preparer": "site-publication-f45da452d6adf949478039168d13285b3472cb31",
+    "reviewer": "site-review-4_UoH11VSpL0wWAmvA245itOcWL4kTV8kJHi5KGAPeA",
+    "source_sha256": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e",
+    "target_digest": "3a0bf384956f9cf2231acb132cdea174a1b0e17e2a67918b83cd4dc1e95d8963"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce E. Sagan",
+      "Joshua P. Swanson"
+    ],
+    "locator": "arXiv:2205.14078v1, Section 7.5, Conjecture 7.6, p. 40. The definition is on p. 39 and the recurrences are equations (2), (5), (8), and (9), pp. 3–6.",
+    "path": "README.md",
+    "prior_credit": "Bruce E. Sagan and Joshua P. Swanson posed the conjecture in 2022. Trureturing supplies the Lean proof used here. Its dossier also credits an independent written solution in the PrincipiaMathOrg archive, mathdb-354788.",
+    "revision": "f45da452d6adf949478039168d13285b3472cb31",
+    "sha256": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e"
+  },
+  "source_digest": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e",
+  "sources": {
+    "README.md": {
+      "sha256": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Degree.Operations\nimport Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen Polynomial\nopen scoped BigOperators\n\nnoncomputable def SaganSwansonBottomHeavy.qInteger (a : ℕ) : ℕ[X] :=\n  ∑ j ∈ Finset.range a, X ^ j\n\n/-- S[0,k] = delta_{0,k}; S[n+1,k] = S[n,k-1] + [k] S[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.S : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      if k < 0 then 0 else\n        SaganSwansonBottomHeavy.S n (k - 1) +\n          SaganSwansonBottomHeavy.qInteger k.toNat * SaganSwansonBottomHeavy.S n k\n\n/-- c[0,k] = delta_{0,k}; c[n+1,k] = c[n,k-1] + [n] c[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.c : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      SaganSwansonBottomHeavy.c n (k - 1) +\n        SaganSwansonBottomHeavy.qInteger n * SaganSwansonBottomHeavy.c n k\n\n/-- SB[0,k] = delta_{0,k}; SB[n+1,k] = SB[n,k-1] + [2k+1] SB[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.SB : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      if k < 0 then 0 else\n        SaganSwansonBottomHeavy.SB n (k - 1) +\n          SaganSwansonBottomHeavy.qInteger (2 * k + 1).toNat * SaganSwansonBottomHeavy.SB n k\n\n/-- cB[0,k] = delta_{0,k}; cB[n+1,k] = cB[n,k-1] + [2n+1] cB[n,k]. -/\nnoncomputable def SaganSwansonBottomHeavy.cB : ℕ → ℤ → ℕ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      SaganSwansonBottomHeavy.cB n (k - 1) +\n        SaganSwansonBottomHeavy.qInteger (2 * n + 1) * SaganSwansonBottomHeavy.cB n k\n\n/-- Conjecture 7.6: compare coefficients at reflected exponents about the actual\npolynomial degree, for all four families, every n >= 0 and every integer k.\nFor the zero polynomial natDegree is 0 and the strict comparison is vacuous. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℤ) (p : ℕ[X]),\n    (p = SaganSwansonBottomHeavy.S n k ∨ p = SaganSwansonBottomHeavy.c n k ∨\n      p = SaganSwansonBottomHeavy.SB n k ∨ p = SaganSwansonBottomHeavy.cB n k) →\n      ∀ (r : ℕ), 2 * r < p.natDegree → p.coeff (p.natDegree - r) ≤ p.coeff r\n",
+    "state": "preparing",
+    "target_digest": "3a0bf384956f9cf2231acb132cdea174a1b0e17e2a67918b83cd4dc1e95d8963"
+  },
+  "target_id": "proposition"
+}

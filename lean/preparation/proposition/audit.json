@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The delta row and all integer columns are covered. Zero and constant entries have no strict lower-half exponent.",
+      "clause": "four-family-scope",
+      "conclusion": "Each selected polynomial has the lower-exponent coefficient at least as large as its reflected counterpart.",
+      "definitions": "The disjunction selects the four unshifted families of the first and second kinds in types A and B.",
+      "dependencies": "The four frozen recurrences and the natural-degree and coefficient operations from Mathlib determine the proposition.",
+      "hypotheses": "The comparison assumes the selected polynomial belongs to one of the four families and the exponent lies in the strict lower half.",
+      "nonvacuity": "The type A second-kind entry in row three and column two is two plus the formal variable, so exponent zero is compared with exponent one.",
+      "quantifiers": "Every natural row, integer column and polynomial chosen by the four equalities is quantified.",
+      "scope_and_credit": "Bruce E. Sagan and Joshua P. Swanson proposed the single four-family Conjecture 7.6 in their 2022 preprint. The saved prior-solution reference points to the fixed Trureturing theorem that establishes the complete comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero gives the empty sum and length one gives the constant one. No negative bracket length is needed.",
+      "clause": "q-integer",
+      "conclusion": "The Lean sum includes exactly the source powers, beginning at exponent zero and ending just below the length.",
+      "definitions": "Lean sums powers of the formal variable on a finite range, giving the geometric polynomial with unit coefficients in that range.",
+      "dependencies": "Mathlib supplies finite natural ranges, finite sums, natural-coefficient polynomials and their formal variable.",
+      "hypotheses": "The two first-kind multipliers have natural lengths. For either second-kind multiplier, the column is tested for negativity before its bracket length is cast to a natural number.",
+      "nonvacuity": "The bracket of length two has constant and linear terms and occurs in the first three rows of type A.",
+      "quantifiers": "The length is natural. The sum ranges over all natural exponents strictly smaller than the length.",
+      "scope_and_credit": "The finite sum represents the brackets used by Sagan and Swanson and agrees by definition with the fixed Trureturing bracket.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every negative column, that column and its predecessor are negative. In the paper recurrence the terms therefore vanish by induction on the row, including when the second-kind multiplier is expressed as a Laurent polynomial. The Lean second-kind definitions return zero explicitly, and the first-kind recurrences preserve zero without an extra branch.",
+      "clause": "initial-row-and-column-domain",
+      "conclusion": "All four definitions give the common delta row. All negative columns and columns above the row vanish.",
+      "definitions": "The common initial value is one at column zero and zero in every other column, as in the four frozen Lean definitions.",
+      "dependencies": "The delta cases use decidable equality of integer columns. The recursive steps depend only on the previous natural row.",
+      "hypotheses": "The initial row tests equality with column zero. The second-kind successor branches test for a negative column before using brackets.",
+      "nonvacuity": "The initial one seeds the later rows. The type A second-kind entry in row three and column two has positive degree.",
+      "quantifiers": "Every family starts at natural row zero and accepts all integer columns, including negative columns.",
+      "scope_and_credit": "The common initialization and zero entries implement the conventions underlying the four Sagan and Swanson recurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row is the delta row, and the explicit negative column branch gives zero. Columns greater than the row vanish by induction on the row.",
+      "clause": "type-a-second-kind",
+      "conclusion": "Equation (2) in successor-row form adds the preceding-column entry and the same-column entry multiplied by the bracket of the column index.",
+      "definitions": "The same-column term is weighted by the geometric bracket with length the column index. The other term comes from the preceding column.",
+      "dependencies": "The definition uses the local bracket at the column number with polynomial addition and multiplication.",
+      "hypotheses": "The bracket cast is exact in the nonnegative column branch where its integer argument is nonnegative.",
+      "nonvacuity": "The type A second-kind entry in row three and column two is two plus the formal variable, so exponent zero is compared with exponent one.",
+      "quantifiers": "The recurrence defines an entry at every natural row and integer column, advancing the row by one.",
+      "scope_and_credit": "Equation (2) in Sagan and Swanson’s preprint supplies this specific recurrence for the four-family conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row is the delta row, and negative columns stay zero by induction on the row. Columns greater than the row vanish by induction on the row.",
+      "clause": "type-a-first-kind",
+      "conclusion": "Equation (5) in successor-row form adds the preceding-column entry and the same-column entry multiplied by the bracket of the preceding row index.",
+      "definitions": "The same-column term is weighted by the geometric bracket with length the preceding row index. The other term comes from the preceding column.",
+      "dependencies": "The definition uses the local bracket at the preceding row number with polynomial addition and multiplication.",
+      "hypotheses": "The bracket length is computed from the natural preceding row, and the delta row initializes every integer column.",
+      "nonvacuity": "The type A first-kind entry in row three and column two equals two plus the formal variable, so a comparison is active.",
+      "quantifiers": "The recurrence defines an entry at every natural row and integer column, advancing the row by one.",
+      "scope_and_credit": "Equation (5) in Sagan and Swanson’s preprint supplies this specific recurrence for the four-family conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row is the delta row, and the explicit negative column branch gives zero. Columns greater than the row vanish by induction on the row.",
+      "clause": "type-b-second-kind",
+      "conclusion": "Equation (8) in successor-row form adds the preceding-column entry and the same-column entry multiplied by the bracket of twice the column index plus one.",
+      "definitions": "The same-column term is weighted by the geometric bracket with length twice the column index plus one. The other term comes from the preceding column.",
+      "dependencies": "The definition uses the local bracket at the positive odd length given by the column with polynomial addition and multiplication.",
+      "hypotheses": "The bracket cast is exact in the nonnegative column branch where its integer argument is nonnegative.",
+      "nonvacuity": "The entry in row two and column one equals two plus the formal variable and its square, so exponent zero is tested.",
+      "quantifiers": "The recurrence defines an entry at every natural row and integer column, advancing the row by one.",
+      "scope_and_credit": "Equation (8) in Sagan and Swanson’s preprint supplies this specific recurrence for the four-family conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row is the delta row, and negative columns stay zero by induction on the row. Columns greater than the row vanish by induction on the row.",
+      "clause": "type-b-first-kind",
+      "conclusion": "Equation (9) in successor-row form adds the preceding-column entry and the same-column entry multiplied by the bracket of twice the preceding row index plus one.",
+      "definitions": "The same-column term is weighted by the geometric bracket with length twice the preceding row index plus one. The other term comes from the preceding column.",
+      "dependencies": "The definition uses the local bracket at the positive odd length given by the preceding row with polynomial addition and multiplication.",
+      "hypotheses": "The bracket length is computed from the natural preceding row, and the delta row initializes every integer column.",
+      "nonvacuity": "The entry in row two and column one equals two plus the formal variable and its square, so exponent zero is tested.",
+      "quantifiers": "The recurrence defines an entry at every natural row and integer column, advancing the row by one.",
+      "scope_and_credit": "Equation (9) in Sagan and Swanson’s preprint supplies this specific recurrence for the four-family conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The middle index of an even degree is outside the strict guard. No index passes the guard when the degree is zero.",
+      "clause": "degree-and-reflection",
+      "conclusion": "The coefficient at the reflected exponent is at most the coefficient at the chosen lower exponent.",
+      "definitions": "Natural degree is the actual highest exponent for a nonzero polynomial. The coefficient function extracts the specified coefficient.",
+      "dependencies": "The Mathlib degree and coefficient functions are applied to the same polynomial selected by the family equality.",
+      "hypotheses": "Twice the chosen exponent is strictly less than the degree, so natural subtraction is exact for the reflected exponent.",
+      "nonvacuity": "The preprint gives the type A second-kind entry in row four and column three as three plus twice the formal variable plus its square. The constant and quadratic coefficients are compared, with the middle exponent omitted by the strict guard.",
+      "quantifiers": "For each polynomial selected by the disjunction, every natural exponent satisfying the strict guard is quantified.",
+      "scope_and_credit": "Section 7.5, printed page 39, defines the comparison used by Conjecture 7.6 on printed page 40.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial delta entries and the zero entries outside the row support all satisfy the comparison vacuously.",
+      "clause": "zero-and-constant-boundary",
+      "conclusion": "Degree zero makes the comparison vacuous. Every positive degree has at least the comparison at exponent zero.",
+      "definitions": "Natural degree is zero for zero and constant polynomials. The coefficient sequence starts at exponent zero.",
+      "dependencies": "This convention uses the Mathlib natural degree for the zero polynomial and ordinary strict order on natural numbers.",
+      "hypotheses": "The comparison guard requires twice a natural exponent to be strictly smaller than the degree.",
+      "nonvacuity": "The type A second-kind entry in row three and column two is two plus the formal variable, so exponent zero is compared with exponent one.",
+      "quantifiers": "The natural row and integer column quantifiers retain entries that are zero or constant, and the exponent remains natural.",
+      "scope_and_credit": "The boundary clauses give a polynomial interpretation of the authors’ coefficient sequences and preserve every positive-degree comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f14955e51f335bcf7da0deb806847063a01389bdb6c5d2efb56906fd7cff87d3",
+  "repository": "lean4human/L4H-20261210-233855-49F3-BottomHeavinessOfFourQStirlingFamilies",
+  "reviewer_operation": "site-review-4_UoH11VSpL0wWAmvA245itOcWL4kTV8kJHi5KGAPeA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the entire Conjecture 7.6 of Bruce E. Sagan and Joshua P. Swanson in Section 7.5 of their first arXiv version. It preserves the four unshifted families, the common delta row, the natural row and integer column domains, the four recurrence multipliers and the comparison based on the highest exponent of each polynomial. At a natural exponent strictly below half that degree, the lower coefficient dominates the coefficient at the reflected exponent. The zero-degree convention makes the comparison vacuous on zero and constant polynomials. The preprint reports finite checks through row and column fifty. The saved Trureturing reference supplies the later universal proof.",
+  "source_digest": "011ffe919ea2f2a1edf2becb111218c6e16a66b835b0dd7ac61cbc81f806435e",
+  "target_id": "proposition"
+}
